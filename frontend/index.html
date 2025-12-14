@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم النقود التونسية 🪙</title>
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <h1>🪙 تعلم النقود التونسية 🪙 </h1>
+
+        <div class="score-board">
+            <div class="score-item">
+                <span>محاولات ناجحة</span>
+                <span class="score-number" id="successScore">0</span>
+            </div>
+            <div class="score-item">
+                <span>المحاولة الحالية</span>
+                <span class="score-number" id="currentTry">1</span>
+            </div>
+        </div>
+
+        <div class="challenge-card">
+            <h2 class="challenge-title">🎯ابحث عن القطعة الصحيحة</h2>
+            <div class="coin-display">
+                <div class="coin-emoji" id="targetCoinEmoji">🥇</div>
+                <div class="coin-name" id="targetCoinName">5 دنانير</div>
+                <div class="coin-description" id="targetCoinDesc">قطعة ذهبية كبيرة وثمينة - الأكبر في تونس!</div>
+            </div>
+        </div>
+
+        <div class="status loading" id="status">
+            جاري التحميل... انتظر قليلاً 🎈
+        </div>
+
+        <!-- Zone vidéo avec indicateur de détection au-dessus -->
+        <div class="video-wrapper" id="videoWrapper">
+            <!-- Indicateur de détection au-dessus de la vidéo -->
+            <div class="detection-indicator" id="detectionIndicator">
+                <div class="indicator-content">
+                    <div class="indicator-icon" id="indicatorIcon">🔍</div>
+                    <div class="indicator-text" id="indicatorText">ابحث عن القطعة...</div>
+                    <div class="indicator-status" id="indicatorStatus"></div>
+                </div>
+            </div>
+
+            <div class="video-container" id="videoContainer">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas"></canvas>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="start-btn" id="startBtn" onclick="startDetection()">
+                📷 ابدأ اللعب
+            </button>
+            <button class="stop-btn" id="stopBtn" onclick="stopDetection()" style="display:none;">
+                ⏹️ توقف
+            </button>
+            <button class="next-btn" id="nextBtn" onclick="nextChallenge()" style="display:none;">
+                ⏭️ قطعة جديدة
+            </button>
+            <button class="validate-btn" id="validateBtn" onclick="validateDetection()" style="display:none;">
+                ✓ تأكيد
+            </button>
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <!-- Panneau de debug -->
+        <div id="debugPanel" class="debug-panel">
+            <div class="debug-title">📊 Mode Debug</div>
+            <div id="debugInfo"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
